@@ -12,8 +12,8 @@ Download and install the latest release after installing the Dwarf Fortress
 package:
 
 ```sh
-curl -LO 'https://github.com/utah27397/dfhack-0.47.05r8-linux-x86_64-packaging/releases/latest/download/dfhack-0.47.05+r8_0.47.05+r8-1df04705.1_amd64.deb'
-sudo apt install './dfhack-0.47.05+r8_0.47.05+r8-1df04705.1_amd64.deb'
+curl -LO 'https://github.com/utah27397/dfhack-0.47.05r8-linux-x86_64-packaging/releases/latest/download/dfhack-0.47.05+r8_0.47.05+r8-1df04705.2_amd64.deb'
+sudo apt install './dfhack-0.47.05+r8_0.47.05+r8-1df04705.2_amd64.deb'
 ```
 
 Run DFHack directly, or use the diverted `dwarffortress` wrapper:
@@ -49,7 +49,7 @@ Build locally instead:
 git clone --recursive https://github.com/utah27397/dfhack-0.47.05r8-linux-x86_64-packaging.git
 cd dfhack-0.47.05r8-linux-x86_64-packaging
 make build
-sudo apt install '../dfhack-0.47.05+r8_0.47.05+r8-1df04705.1_amd64.deb'
+sudo apt install '../dfhack-0.47.05+r8_0.47.05+r8-1df04705.2_amd64.deb'
 ```
 
 Build:

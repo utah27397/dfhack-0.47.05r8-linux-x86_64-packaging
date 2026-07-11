@@ -1,9 +1,9 @@
 Package: dfhack-0.47.05+r8
-Version: 0.47.05+r8-1df04705.1
+Version: 0.47.05+r8-1df04705.2
 Section: games
 Priority: optional
 Architecture: amd64
 Maintainer: utah27397 <302294215+utah27397@users.noreply.github.com>
-Depends: dwarf-fortress-0.47.05 (= 0.47.05-1df04705.1), libc6, libgcc-s1 | libgcc1, libstdc++6, zlib1g, libncurses6 | libncurses5, libtinfo6 | libtinfo5, util-linux, binutils
+Depends: dwarf-fortress-0.47.05 (= 0.47.05-1df04705.2), libc6, libgcc-s1 | libgcc1, libstdc++6, zlib1g, libncurses6 | libncurses5, libtinfo6 | libtinfo5, util-linux, binutils
 Description: DFHack 0.47.05-r8 for Dwarf Fortress 0.47.05
  Packaged DFHack 0.47.05-r8 runtime for the Dwarf Fortress 0.47.05 package.
