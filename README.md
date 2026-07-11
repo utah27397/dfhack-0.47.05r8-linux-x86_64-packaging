@@ -1,0 +1,83 @@
+# dfhack-0.47.05r8 Linux packaging
+
+Debian package wrapper for DFHack 0.47.05-r8.
+
+This repository tracks only packaging metadata and pinned source submodules.
+Runtime package contents under `opt/` and `usr/` are local staging artifacts and
+are intentionally ignored.
+
+Build:
+
+```sh
+git submodule update --init
+make build
+```
+
+`make build` assembles a clean DFHack source tree under `.build/` from the
+pinned source submodules, overlays the scripts and Stonesense source trees into
+the paths expected by DFHack, builds DFHack, stages the install tree under
+`opt/dfhack-0.47.05r8`, and then builds the Debian package. The ignored `opt/`
+tree is generated output.
+
+The official upstream release URL and digest are kept in `upstream.env` for
+comparison provenance. The package itself builds from the pinned source
+submodules listed below.
+
+Pinned source checkouts live under `upstream/`:
+
+* `upstream/dfhack` tracks
+  `https://github.com/utah27397/dfhack.git` at
+  `packaging/0.47.05-r8`.
+* `upstream/dfhack-scripts` tracks
+  `https://github.com/utah27397/scripts.git` at
+  `packaging/0.47.05-r8`.
+* `upstream/stonesense` tracks
+  `https://github.com/utah27397/stonesense.git` at
+  `packaging/0.47.05-r8`.
+
+The source forks contain the package-specific source changes, including routing
+DFHack, scripts, and Stonesense generated outputs under `exports/`. The ignored
+tree under `opt/dfhack-0.47.05r8` is the generated DFHack staging tree used to
+build the Debian package. The package installs that tree under
+`/opt/dfhack-0.47.05r8`. Tracked launcher sources live under `scripts/` and are
+installed under `usr/bin/` during the package build.
+
+Runtime layout:
+
+* The `dwarf-fortress-0.47.05` package owns the immutable game tree under
+  `/opt/dwarf-fortress-0.47.05`.
+* The `dfhack-0.47.05+r8` package owns the immutable DFHack tree under
+  `/opt/dfhack-0.47.05r8`.
+* Addon packages can install separate immutable trees under `/opt` and, when
+  needed, provide their own wrapper diversion to overlay those files at runtime.
+* The `/usr/bin/dfhack` launcher creates a per-user runtime tree under
+  `$XDG_RUNTIME_DIR/dfhack-0.47.05r8` by merging symlinks from both immutable
+  trees.
+* The package diverts the Dwarf Fortress launcher from `/usr/bin/dwarffortress`
+  to `/usr/bin/dwarffortress.dwarf-fortress-0.47.05` and installs a replacement
+  `/usr/bin/dwarffortress`.
+* The replacement `/usr/bin/dwarffortress` defaults to DFHack. Use
+  `dwarffortress --no-dfhack`, `dwarffortress --vanilla`, or
+  `DFHACK=0 dwarffortress` to launch the vanilla wrapper. Use `--dfhack` or
+  `DFHACK=1` to select DFHack explicitly.
+* Dwarf Fortress `data` and `raw` are stored under
+  `~/.local/share/dwarf-fortress-0.47.05` and linked into the runtime tree.
+* DFHack `blueprints`, `dfhack-config`, `exports`, and `stocksettings` are
+  stored under `~/.local/share/dfhack-0.47.05r8` and linked into the runtime
+  tree.
+* Existing state under `~/.local/share/dwarf-fortress-47.05`,
+  `~/.local/share/dwarf-fortress-local`, `~/.local/share/dfhack-47.05r8`, and
+  `~/.local/share/dfhack-local` is copied into the new user trees without
+  overwriting existing files.
+* Generated output, including the default `exportlegends` folders, is stored
+  under `~/.local/share/dfhack-0.47.05r8/exports`.
+
+Removal cleanup:
+
+* The package records the DFHack default files that can be seeded into
+  `~/.local/share/dfhack-0.47.05r8`.
+* On package removal, only those recorded files are removed from user trees, and
+  only when they are byte-identical to the matching packaged file.
+* User-modified files and addon-owned defaults are left in place.
+* The `/usr/bin/dwarffortress` diversion is removed so the Dwarf Fortress
+  package wrapper is restored.

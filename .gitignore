@@ -1,0 +1,10 @@
+/.cache/
+/build/
+/.build/
+/opt/
+/usr/*
+!/usr/lib/
+/usr/lib/*
+!/usr/lib/dfhack-0.47.05+r8/
+!/usr/lib/dfhack-0.47.05+r8/clean-user-defaults
+/*.deb

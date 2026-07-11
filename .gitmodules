@@ -1,0 +1,12 @@
+[submodule "upstream/dfhack"]
+	path = upstream/dfhack
+	url = https://github.com/utah27397/dfhack.git
+	branch = packaging/0.47.05-r8
+[submodule "upstream/dfhack-scripts"]
+	path = upstream/dfhack-scripts
+	url = https://github.com/utah27397/scripts.git
+	branch = packaging/0.47.05-r8
+[submodule "upstream/stonesense"]
+	path = upstream/stonesense
+	url = https://github.com/utah27397/stonesense.git
+	branch = packaging/0.47.05-r8
