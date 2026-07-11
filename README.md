@@ -111,10 +111,6 @@ Runtime layout:
 * DFHack `blueprints`, `dfhack-config`, `exports`, and `stocksettings` are
   stored under `~/.local/share/dfhack-0.47.05r8` and linked into the runtime
   tree.
-* Existing state under `~/.local/share/dwarf-fortress-47.05`,
-  `~/.local/share/dwarf-fortress-local`, `~/.local/share/dfhack-47.05r8`, and
-  `~/.local/share/dfhack-local` is copied into the new user trees without
-  overwriting existing files.
 * Generated output, including the default `exportlegends` folders, is stored
   under `~/.local/share/dfhack-0.47.05r8/exports`.
 

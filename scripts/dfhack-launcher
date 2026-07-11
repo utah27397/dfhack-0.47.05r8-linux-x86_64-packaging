@@ -2,9 +2,7 @@
 set -eu
 
 APPNAME="dfhack-0.47.05r8"
-LEGACY_APPNAMES="dfhack-47.05r8 dfhack-local"
 DFAPPNAME="dwarf-fortress-0.47.05"
-LEGACY_DFAPPNAMES="dwarf-fortress-47.05 dwarf-fortress-local"
 GAME_SYSTEMDIR="/opt/dwarf-fortress-0.47.05"
 DFHACK_SYSTEMDIR="/opt/dfhack-0.47.05r8"
 DATAROOT="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -91,35 +89,15 @@ preserve_runtime_tree() {
     cp -a -n "$src/." "$dest/"
 }
 
-merge_legacy_tree() {
-    src="$1"
-    dest="$2"
-
-    [ -d "$src" ] || return 0
-    [ ! -L "$src" ] || return 0
-
-    mkdir -p "$dest"
-    cp -a -n "$src/." "$dest/"
-}
-
 mkdir -p "$USERDATADIR" "$DFUSERDATADIR"
 chmod 700 "$USERDATADIR" "$DFUSERDATADIR"
 
 for name in data raw; do
     seed_mutable_tree "$GAME_SYSTEMDIR/$name" "$DFUSERDATADIR/$name"
-    for legacy_appname in $LEGACY_DFAPPNAMES; do
-        merge_legacy_tree "$DATAROOT/$legacy_appname/$name" "$DFUSERDATADIR/$name"
-    done
 done
 
 for name in $DFHACK_MUTABLE_TOPLEVEL; do
     seed_mutable_tree "$DFHACK_SYSTEMDIR/$name" "$USERDATADIR/$name"
-    for legacy_appname in $LEGACY_APPNAMES; do
-        merge_legacy_tree "$DATAROOT/$legacy_appname/$name" "$USERDATADIR/$name"
-    done
-    for legacy_appname in $LEGACY_DFAPPNAMES; do
-        merge_legacy_tree "$DATAROOT/$legacy_appname/$name" "$USERDATADIR/$name"
-    done
 done
 
 for name in $REDIRECTED_DIRS; do
@@ -129,12 +107,6 @@ done
 if [ -d "$USERDATADIR/legends" ]; then
     cp -a -n "$USERDATADIR/legends/." "$USERDATADIR/exports/"
 fi
-
-for legacy_appname in $LEGACY_DFAPPNAMES $LEGACY_APPNAMES; do
-    if [ -d "$DATAROOT/$legacy_appname/legends" ]; then
-        cp -a -n "$DATAROOT/$legacy_appname/legends/." "$USERDATADIR/exports/"
-    fi
-done
 
 for name in $DFHACK_MUTABLE_TOPLEVEL; do
     preserve_runtime_tree "$RUNTIMEDIR/$name" "$USERDATADIR/$name"
