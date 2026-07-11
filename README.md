@@ -81,3 +81,10 @@ Removal cleanup:
 * User-modified files and addon-owned defaults are left in place.
 * The `/usr/bin/dwarffortress` diversion is removed so the Dwarf Fortress
   package wrapper is restored.
+
+## Related Repositories
+
+- [Dwarf Fortress 0.47.05 Linux x86_64 packaging](https://github.com/utah27397/dwarf-fortress-0.47.05-linux-x86_64-packaging)
+- [DFHack 0.47.05-r8 Linux x86_64 packaging](https://github.com/utah27397/dfhack-0.47.05r8-linux-x86_64-packaging)
+- [DFHack scripts backport Linux packaging](https://github.com/utah27397/dfhack-scripts-backport-0.47.05r8-linux-packaging)
+- [Dwarf Therapist v41.2.5 Linux x86_64 packaging](https://github.com/utah27397/dwarf-therapist-v41.2.5-linux-x86_64-packaging)
